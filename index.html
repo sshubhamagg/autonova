@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autonova — Automate the Work. Amplify the People.</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #060F1E;
+    --navy-2: #0C1A30;
+    --navy-3: #112240;
+    --cyan: #00D4FF;
+    --cyan-dim: #0099BB;
+    --cyan-glow: rgba(0,212,255,0.15);
+    --gold: #F5A623;
+    --green: #00C896;
+    --white: #FFFFFF;
+    --off-white: #E8F4FD;
+    --muted: #6B8BAE;
+    --card-bg: rgba(17,34,64,0.7);
+    --border: rgba(0,212,255,0.12);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(6,15,30,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .logo span { color: var(--cyan); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+
+  .nav-cta {
+    background: var(--cyan);
+    color: var(--navy) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    font-weight: 500 !important;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; color: var(--navy) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 8rem 4rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(0,212,255,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(0,200,150,0.05) 0%, transparent 50%);
+  }
+
+  /* Grid lines */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 70%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.25);
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--cyan);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.75rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 .accent { color: var(--cyan); }
+  h1 .gold { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--cyan);
+    color: var(--navy);
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover {
+    background: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0,212,255,0.25);
+  }
+
+  .btn-ghost {
+    color: var(--off-white);
+    padding: 0.9rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 400;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-ghost:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .stat-item { }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--cyan);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* Hero right — floating cards */
+  .hero-visual {
+    position: absolute;
+    right: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .float-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    backdrop-filter: blur(12px);
+    width: 260px;
+  }
+
+  .float-card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+
+  .float-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.35rem;
+  }
+
+  .float-card-body {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .fc-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    margin-right: 0.35rem;
+    vertical-align: middle;
+  }
+
+  .float-card:nth-child(1) { transform: translateX(20px); animation: float1 4s ease-in-out infinite; }
+  .float-card:nth-child(2) { transform: translateX(-10px); animation: float2 4s ease-in-out infinite; }
+  .float-card:nth-child(3) { transform: translateX(15px); animation: float3 4s ease-in-out infinite; }
+
+  @keyframes float1 { 0%,100%{transform:translateX(20px) translateY(0)} 50%{transform:translateX(20px) translateY(-8px)} }
+  @keyframes float2 { 0%,100%{transform:translateX(-10px) translateY(0)} 50%{transform:translateX(-10px) translateY(6px)} }
+  @keyframes float3 { 0%,100%{transform:translateX(15px) translateY(0)} 50%{transform:translateX(15px) translateY(-10px)} }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--cyan);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* ─── SERVICES ─── */
+  .services {
+    padding: 7rem 4rem;
+    background: var(--navy-2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .services-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .services-header .section-sub { margin: 0 auto; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--navy);
+    padding: 2.25rem 2rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover {
+    background: var(--navy-3);
+  }
+
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.3rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .service-card p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ─── USE CASES ─── */
+  .use-cases {
+    padding: 7rem 4rem;
+  }
+
+  .use-cases-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    gap: 2rem;
+  }
+
+  /* Tab nav */
+  .uc-tabs {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--navy-2);
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .uc-tab {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.8rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-right: 1px solid var(--border);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .uc-tab:last-child { border-right: none; }
+  .uc-tab:hover { color: var(--cyan); background: var(--cyan-glow); }
+  .uc-tab.active {
+    background: var(--cyan);
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  .uc-panels { }
+
+  .uc-panel {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .uc-panel.active { display: grid; }
+
+  .uc-tag {
+    display: inline-block;
+    background: rgba(245,166,35,0.12);
+    border: 1px solid rgba(245,166,35,0.25);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+  }
+
+  .uc-panel h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .uc-panel p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .uc-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .uc-step {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.9rem;
+    color: var(--off-white);
+  }
+
+  .uc-step-num {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--cyan-glow);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--cyan);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .uc-demo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    color: var(--cyan);
+    padding: 0.65rem 1.25rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .uc-demo-btn:hover {
+    background: rgba(0,212,255,0.15);
+    border-color: var(--cyan);
+    transform: translateY(-1px);
+  }
+
+  /* uc visual side */
+  .uc-visual {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .uc-visual::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.08), transparent 70%);
+  }
+
+  /* Pipeline visual */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pipe-step {
+    background: var(--navy-3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.78rem;
+    color: var(--off-white);
+    text-align: center;
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .pipe-step .pipe-icon {
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .pipe-arrow {
+    color: var(--cyan);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  /* Chat visual */
+  .chat-viz {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .chat-msg {
+    max-width: 75%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .chat-msg.user {
+    background: #25D366;
+    color: #000;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+
+  .chat-msg.bot {
+    background: var(--navy-3);
+    border: 1px solid var(--border);
+    color: var(--off-white);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+
+  .chat-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .wa-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #25D366;
+  }
+
+  /* Before/After table */
+  .ba-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  .ba-table th {
+    padding: 0.6rem 0.85rem;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ba-table th:first-child {
+    color: var(--muted);
+    background: rgba(255,255,255,0.03);
+  }
+
+  .ba-table th:last-child {
+    color: var(--navy);
+    background: var(--cyan);
+    border-radius: 4px 4px 0 0;
+  }
+
+  .ba-table td {
+    padding: 0.6rem 0.85rem;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .ba-table td:first-child { color: var(--muted); }
+  .ba-table td:last-child {
+    color: var(--off-white);
+    background: rgba(0,212,255,0.04);
+    font-weight: 400;
+  }
+
+  .check { color: var(--green); margin-right: 0.3rem; }
+
+  /* ─── HOW WE WORK ─── */
+  .how {
+    padding: 7rem 4rem;
+    background: var(--navy-2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .how-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .process-step {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border);
+    cursor: default;
+    transition: all 0.2s;
+  }
+  .process-step:last-child { border-bottom: none; }
+  .process-step:hover .ps-num { background: var(--cyan); color: var(--navy); }
+
+  .ps-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--navy-3);
+    border: 1px solid var(--border);
+    color: var(--cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .ps-content h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .ps-content p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .how-cta-card {
+    background: linear-gradient(135deg, var(--navy-3) 0%, rgba(0,212,255,0.05) 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+  }
+
+  .how-cta-card .big-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--cyan);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+  }
+
+  .how-cta-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .how-cta-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  /* ─── WHY AUTONOVA ─── */
+  .why {
+    padding: 7rem 4rem;
+  }
+
+  .why-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .why-header .section-sub { margin: 0 auto; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .why-card {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .why-card:hover {
+    border-color: rgba(0,212,255,0.3);
+    transform: translateY(-3px);
+  }
+
+  .why-card-icon {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .why-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .why-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* Compare table */
+  .compare-table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .compare-table th {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    background: var(--navy-2);
+  }
+
+  .compare-table th.highlight {
+    background: rgba(0,212,255,0.08);
+    color: var(--cyan);
+  }
+
+  .compare-table td {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--navy);
+  }
+
+  .compare-table td.highlight {
+    background: rgba(0,212,255,0.04);
+    color: var(--off-white);
+  }
+
+  .compare-table tr:last-child td { border-bottom: none; }
+
+  .tick { color: var(--green); font-size: 1rem; }
+  .cross { color: #E84545; font-size: 1rem; }
+  .maybe { color: var(--gold); font-size: 0.85rem; }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section {
+    padding: 7rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .cta-section p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  footer .logo { font-size: 1.1rem; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--navy-3); border-radius: 3px; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .services { padding: 4rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .use-cases { padding: 4rem 1.5rem; }
+    .uc-panel { grid-template-columns: 1fr; }
+    .use-cases-header { flex-direction: column; align-items: flex-start; }
+    .how { padding: 4rem 1.5rem; }
+    .how-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .why { padding: 4rem 1.5rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .cta-section { padding: 4rem 1.5rem; }
+    .cta-actions { flex-direction: column; align-items: center; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Auto<span>nova</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#use-cases">Use Cases</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Call</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">AI-First Automation Agency</div>
+
+    <h1>
+      Automate<br>
+      the work.<br>
+      <span class="accent">Amplify</span> the people.
+    </h1>
+
+    <p class="hero-sub">
+      We build custom automations that eliminate manual work across Finance, Sales, HR & Operations — delivered in weeks, not months.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        Book a Free Audit →
+      </a>
+      <a href="#use-cases" class="btn-ghost">
+        See Use Cases
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">2–4</div>
+        <div class="stat-label">Weeks to first automation live</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">40%</div>
+        <div class="stat-label">Of work hours lost to manual tasks</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Live automations built & deployed</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Cards -->
+  <div class="hero-visual">
+    <div class="float-card">
+      <div class="float-card-tag">Finance · Live</div>
+      <div class="float-card-title">Accounting Engine</div>
+      <div class="float-card-body">
+        <span class="fc-dot" style="background:#00C896"></span>Raw data → P&L in seconds
+      </div>
+    </div>
+    <div class="float-card">
+      <div class="float-card-tag">Marketing · Live</div>
+      <div class="float-card-title">Influencer Tracker</div>
+      <div class="float-card-body">
+        <span class="fc-dot" style="background:#00D4FF"></span>Auto-tracks 30k+ reels/month
+      </div>
+    </div>
+    <div class="float-card">
+      <div class="float-card-tag">Operations · Live</div>
+      <div class="float-card-title">WhatsApp Ops Bot</div>
+      <div class="float-card-body">
+        <span class="fc-dot" style="background:#F5A623"></span>Field reports → instant alerts
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div class="section-label">What We Build</div>
+    <h2 class="section-title">Four Services. One Partner.</h2>
+    <p class="section-sub">Every engagement is AI-first, scoped tight, and delivered end-to-end — from discovery to go-live to ongoing support.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon" style="background:rgba(0,212,255,0.1)">🤖</div>
+      <h3>AI Agents & Chatbots</h3>
+      <p>Intelligent agents that handle customer queries, internal requests, and decision-routing automatically — 24/7, without human intervention.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:rgba(0,200,150,0.1)">⚡</div>
+      <h3>No-code / Low-code Workflows</h3>
+      <p>Fast, maintainable automation using Make, n8n, and Zapier — connected to your existing tools in days, not sprints.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:rgba(245,166,35,0.1)">🔗</div>
+      <h3>Data Pipelines & Integrations</h3>
+      <p>Eliminate data silos. We connect your CRM, ERP, sheets, and APIs into seamless flows that keep everything in sync — automatically.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:rgba(232,83,74,0.1)">📄</div>
+      <h3>Document & Email Automation</h3>
+      <p>Auto-generate reports, invoices, contracts, and personalized email sequences triggered by real business events — zero manual drafting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="use-cases" id="use-cases">
+  <div class="use-cases-header">
+    <div>
+      <div class="section-label">Proof of Work</div>
+      <h2 class="section-title">Automations We've Built</h2>
+    </div>
+    <p class="section-sub" style="max-width:340px">Real use cases. Real workflows. Built and deployed — not just concepts.</p>
+  </div>
+
+  <div class="uc-tabs">
+    <button class="uc-tab active" onclick="showTab(0)">01 · Accounting Engine</button>
+    <button class="uc-tab" onclick="showTab(1)">02 · Email Automation</button>
+    <button class="uc-tab" onclick="showTab(2)">03 · Influencer Tracker</button>
+    <button class="uc-tab" onclick="showTab(3)">04 · WhatsApp Finance Bot</button>
+    <button class="uc-tab" onclick="showTab(4)">05 · Ops on WhatsApp</button>
+  </div>
+
+  <div class="uc-panels">
+
+    <!-- UC1: Accounting -->
+    <div class="uc-panel active">
+      <div class="uc-text">
+        <div class="uc-tag">Finance & Accounting</div>
+        <h3>Automated Accounting Engine on Google Sheets</h3>
+        <p>Small businesses rely on spreadsheets but suffer from manual reconciliation, validation errors, and no enforcement of accounting rules. We built an engine that runs silently behind existing Google Sheets — no new software, no formulas, no training needed.</p>
+        <ul class="uc-steps">
+          <li class="uc-step"><span class="uc-step-num">01</span> Validate journal entries (format, accounts, rules)</li>
+          <li class="uc-step"><span class="uc-step-num">02</span> Post valid entries automatically to ledger</li>
+          <li class="uc-step"><span class="uc-step-num">03</span> Compute account balances in real-time</li>
+          <li class="uc-step"><span class="uc-step-num">04</span> Run trial balance checks automatically</li>
+          <li class="uc-step"><span class="uc-step-num">05</span> Generate P&L statements on demand</li>
+        </ul>
+        <a href="#contact" class="uc-demo-btn">▶ Request Demo</a>
+      </div>
+      <div class="uc-visual">
+        <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.25rem;">Pipeline: Raw Data → Financials</div>
+        <div class="pipeline">
+          <div class="pipe-step"><span class="pipe-icon">📊</span>Raw Data<br>Input</div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-step"><span class="pipe-icon">✅</span>Validate<br>Entries</div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-step"><span class="pipe-icon">📒</span>Post to<br>Ledger</div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-step"><span class="pipe-icon">⚖️</span>Trial<br>Balance</div>
+          <span class="pipe-arrow">→</span>
+          <div class="pipe-step"><span class="pipe-icon">📈</span>P&L<br>Report</div>
+        </div>
+        <div style="margin-top:1.5rem;padding:1rem;background:rgba(0,200,150,0.06);border:1px solid rgba(0,200,150,0.15);border-radius:8px;">
+          <div style="font-size:0.78rem;color:var(--green);font-family:'DM Mono',monospace;margin-bottom:.5rem;">✓ OUTCOME</div>
+          <div style="font-size:0.85rem;color:var(--off-white);line-height:1.6;">From spreadsheets to structured accounting — automatically. No new software required. No formulas needed.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UC2: Email Automation -->
+    <div class="uc-panel">
+      <div class="uc-text">
+        <div class="uc-tag">Operations & Reporting</div>
+        <h3>Automated Data-Driven Email Communication</h3>
+        <p>Teams waste hours drafting repetitive reports — same structure, different data, sent to different stakeholders. We built a system that reads from Google Sheets, maps recipients to roles, applies templates, and saves personalized Gmail drafts in seconds.</p>
+        <ul class="uc-steps">
+          <li class="uc-step"><span class="uc-step-num">01</span> Maintain source data in Google Sheets</li>
+          <li class="uc-step"><span class="uc-step-num">02</span> Map recipients to role-based templates</li>
+          <li class="uc-step"><span class="uc-step-num">03</span> Auto-generate personalized email drafts</li>
+          <li class="uc-step"><span class="uc-step-num">04</span> Human reviews & sends with one click</li>
+        </ul>
+        <a href="#contact" class="uc-demo-btn">▶ Request Demo</a>
+      </div>
+      <div class="uc-visual">
+        <table class="ba-table">
+          <thead>
+            <tr>
+              <th>The Old Way</th>
+              <th>The Automated Way</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hours drafting repetitive emails</td>
+              <td><span class="check">✓</span> Drafts generated in seconds</td>
+            </tr>
+            <tr>
+              <td>Data scattered across sheets & tools</td>
+              <td><span class="check">✓</span> Single source of truth in Sheets</td>
+            </tr>
+            <tr>
+              <td>Inconsistent communication</td>
+              <td><span class="check">✓</span> Template-driven consistency</td>
+            </tr>
+            <tr>
+              <td>Delays in reporting cycles</td>
+              <td><span class="check">✓</span> Turns reporting into review-and-send</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- UC3: Influencer Tracker -->
+    <div class="uc-panel">
+      <div class="uc-text">
+        <div class="uc-tag">Marketing & Sales</div>
+        <h3>Creator Campaign Tracking System</h3>
+        <p>Marketing agencies managing influencer campaigns were drowning — scrolling DMs for reel submissions, copy-pasting metrics, compiling reports for hours. We built an automated system that centralizes submissions and tracks engagement in real-time.</p>
+        <ul class="uc-steps">
+          <li class="uc-step"><span class="uc-step-num">01</span> Creators submit reels via WhatsApp, Forms, or bulk upload</li>
+          <li class="uc-step"><span class="uc-step-num">02</span> Submissions auto-populate master tracking dashboard</li>
+          <li class="uc-step"><span class="uc-step-num">03</span> One-click refresh pulls views, likes, comments, shares</li>
+          <li class="uc-step"><span class="uc-step-num">04</span> Instant, dashboard-ready reports for clients</li>
+        </ul>
+        <a href="#contact" class="uc-demo-btn">▶ Request Demo</a>
+      </div>
+      <div class="uc-visual">
+        <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem;">How it works: Simple as 1-2-3</div>
+        <div style="display:flex;flex-direction:column;gap:0.85rem;">
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="min-width:32px;height:32px;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;color:var(--cyan);">1</div>
+            <div>
+              <div style="font-size:0.88rem;font-weight:500;color:var(--white);margin-bottom:0.2rem;">Submit</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Creators share via WhatsApp or agencies bulk upload</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="min-width:32px;height:32px;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;color:var(--cyan);">2</div>
+            <div>
+              <div style="font-size:0.88rem;font-weight:500;color:var(--white);margin-bottom:0.2rem;">Centralize</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Auto-populated into one master campaign dashboard</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="min-width:32px;height:32px;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;color:var(--cyan);">3</div>
+            <div>
+              <div style="font-size:0.88rem;font-weight:500;color:var(--white);margin-bottom:0.2rem;">Measure</div>
+              <div style="font-size:0.78rem;color:var(--muted);">One refresh pulls all views, likes, comments, shares automatically</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:1.25rem;padding:0.85rem;background:rgba(0,212,255,0.05);border-radius:8px;border:1px solid var(--border);">
+          <span style="font-size:0.78rem;color:var(--muted);">Scales from </span><span style="color:var(--cyan);font-family:'DM Mono',monospace;font-size:0.78rem;">3,000 → 30,000+ reels/month</span><span style="font-size:0.78rem;color:var(--muted);"> without adding headcount</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- UC4: WhatsApp Finance -->
+    <div class="uc-panel">
+      <div class="uc-text">
+        <div class="uc-tag">Finance · AI Agent</div>
+        <h3>Personal Finance Ledger on WhatsApp</h3>
+        <p>People forget to log expenses because apps are too much effort. We built a personal ledger that works entirely over WhatsApp — just message naturally, and the system understands, records, and confirms instantly.</p>
+        <ul class="uc-steps">
+          <li class="uc-step"><span class="uc-step-num">01</span> Send "paid 1200 for groceries" — done</li>
+          <li class="uc-step"><span class="uc-step-num">02</span> Ask "balance" — get total credits & debits</li>
+          <li class="uc-step"><span class="uc-step-num">03</span> "Summary of today" — full breakdown</li>
+          <li class="uc-step"><span class="uc-step-num">04</span> "Ledger Amit" — shared transaction history</li>
+        </ul>
+        <a href="#contact" class="uc-demo-btn">▶ Request Demo</a>
+      </div>
+      <div class="uc-visual">
+        <div class="chat-header">
+          <div class="wa-dot"></div>
+          <span style="color:var(--white);font-weight:500;">Autonova Finance Bot</span>
+          <span style="margin-left:auto;font-size:0.72rem;">WhatsApp</span>
+        </div>
+        <div class="chat-viz">
+          <div class="chat-msg user">paid 1200 for groceries</div>
+          <div class="chat-msg bot">✅ Logged ₹1,200 debit — Groceries<br><span style="opacity:0.6;font-size:0.75rem;">Balance: ₹14,300 available</span></div>
+          <div class="chat-msg user">received 5000 from rahul</div>
+          <div class="chat-msg bot">✅ Logged ₹5,000 credit — Rahul<br><span style="opacity:0.6;font-size:0.75rem;">Balance: ₹19,300 available</span></div>
+          <div class="chat-msg user">summary of today</div>
+          <div class="chat-msg bot">📋 Today's Summary<br>Credits: ₹5,000 · Debits: ₹1,200<br>Net: <strong>+₹3,800</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UC5: Ops on WhatsApp -->
+    <div class="uc-panel">
+      <div class="uc-text">
+        <div class="uc-tag">Operations & Logistics</div>
+        <h3>Field Operations Management on WhatsApp</h3>
+        <p>Operations businesses — construction, logistics, field services — were managing sites through missed calls and informal messages. Zero real-time visibility, no standard format, no accountability. We moved their entire ops reporting to WhatsApp with full automation behind it.</p>
+        <ul class="uc-steps">
+          <li class="uc-step"><span class="uc-step-num">01</span> Manager sends structured report on WhatsApp</li>
+          <li class="uc-step"><span class="uc-step-num">02</span> System validates & stores data automatically</li>
+          <li class="uc-step"><span class="uc-step-num">03</span> Owner receives instant update notification</li>
+          <li class="uc-step"><span class="uc-step-num">04</span> Automated alerts trigger for missing reports</li>
+          <li class="uc-step"><span class="uc-step-num">05</span> Daily summary dispatched automatically</li>
+        </ul>
+        <a href="#contact" class="uc-demo-btn">▶ Request Demo</a>
+      </div>
+      <div class="uc-visual">
+        <table class="ba-table">
+          <thead>
+            <tr>
+              <th>The Old Way</th>
+              <th>The New Way</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Blind spots until end-of-day</td>
+              <td><span class="check">✓</span> Real-time visibility across sites</td>
+            </tr>
+            <tr>
+              <td>Chasing managers for updates</td>
+              <td><span class="check">✓</span> Zero manual follow-ups</td>
+            </tr>
+            <tr>
+              <td>Messy, fragmented text messages</td>
+              <td><span class="check">✓</span> Standardized reporting</td>
+            </tr>
+            <tr>
+              <td>Delayed reactions to field issues</td>
+              <td><span class="check">✓</span> Faster decision-making</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:1rem;font-size:0.78rem;color:var(--muted);text-align:center;padding:0.6rem;border:1px solid var(--border);border-radius:6px;">
+          No app required &nbsp;·&nbsp; No training needed &nbsp;·&nbsp; Works in low-tech environments
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /uc-panels -->
+</section>
+
+<!-- HOW WE WORK -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div>
+      <div class="section-label">Our Process</div>
+      <h2 class="section-title" style="margin-bottom:2.5rem;">From audit to live<br>in 2–4 weeks.</h2>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="ps-num">1</div>
+          <div class="ps-content">
+            <h4>Discovery Call (Free)</h4>
+            <p>We understand your workflows, pain points, and biggest time-sinks. No commitment required — 30 minutes.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="ps-num">2</div>
+          <div class="ps-content">
+            <h4>Automation Audit</h4>
+            <p>We map your existing processes and identify the highest-ROI automation opportunities — ranked by impact and effort.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="ps-num">3</div>
+          <div class="ps-content">
+            <h4>Build & Deploy</h4>
+            <p>We design, build, test, and deploy your automation in 2–4 weeks. You see it working before you pay in full.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="ps-num">4</div>
+          <div class="ps-content">
+            <h4>Ongoing Support</h4>
+            <p>Monitoring, maintenance, and iterations on retainer. One partner, fully accountable, end-to-end.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-cta-card">
+      <div class="big-num">2–4</div>
+      <h3>Weeks to your first live automation</h3>
+      <p>Not months. Not a long discovery phase. We move fast because we've built these workflows before — across Finance, Sales, HR and Operations.</p>
+      <a href="#contact" class="btn-primary" style="display:inline-flex;justify-content:center;">Book Free Discovery Call →</a>
+
+      <div style="margin-top:2rem;display:flex;flex-direction:column;gap:0.75rem;">
+        <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.82rem;color:var(--muted);">
+          <span style="color:var(--green);">✓</span> No commitment on the call
+        </div>
+        <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.82rem;color:var(--muted);">
+          <span style="color:var(--green);">✓</span> Transparent, fixed-scope pricing
+        </div>
+        <div style="display:flex;align-items:center;gap:0.6rem;font-size:0.82rem;color:var(--muted);">
+          <span style="color:var(--green);">✓</span> You own everything we build
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY AUTONOVA -->
+<section class="why" id="why">
+  <div class="why-header">
+    <div class="section-label">Why Autonova</div>
+    <h2 class="section-title">Built different,<br>by design.</h2>
+    <p class="section-sub">We're not a dev shop with automation as a side service. This is all we do.</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-card-icon">⚡</div>
+      <h4>AI-First, Always</h4>
+      <p>Every solution leverages AI where it creates real leverage — not just duct-taped workflow connectors. We think about intelligence from the start.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🚀</div>
+      <h4>Speed Traditional IT Can't Match</h4>
+      <p>Traditional IT takes 6–18 months. We deliver first automations live in 2–4 weeks — because we've solved these problems before.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🛡️</div>
+      <h4>End-to-End Ownership</h4>
+      <p>From audit to build to ongoing support — you get one accountable partner, not a handoff chain. We own outcomes, not just deliverables.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🎯</div>
+      <h4>Domain Expertise</h4>
+      <p>Deep knowledge of Finance, Sales, HR, and Ops workflows means we ask the right questions and build solutions that actually fit how your team works.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">💡</div>
+      <h4>Transparent Pricing</h4>
+      <p>Fixed-scope projects and flat-rate retainers. No billing surprises, no hourly rate creep. You know what you're getting before we start.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-card-icon">🔧</div>
+      <h4>You Own Everything</h4>
+      <p>No vendor lock-in. All automations are built on your accounts, using tools you control. You could run them without us — we just make it better.</p>
+    </div>
+  </div>
+
+  <!-- Comparison Table -->
+  <div class="compare-table-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Factor</th>
+          <th>Traditional IT / Dev Agency</th>
+          <th>Generic Freelancers</th>
+          <th class="highlight">Autonova</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Delivery Speed</td>
+          <td>3–12 months</td>
+          <td>Varies, often slow</td>
+          <td class="highlight"><span class="tick">✓</span> 2–4 weeks</td>
+        </tr>
+        <tr>
+          <td>AI-first Approach</td>
+          <td><span class="cross">✗</span> Rarely</td>
+          <td><span class="cross">✗</span> Usually not</td>
+          <td class="highlight"><span class="tick">✓</span> Always</td>
+        </tr>
+        <tr>
+          <td>Domain Expertise</td>
+          <td><span class="maybe">~ </span>General</td>
+          <td><span class="maybe">~ </span>General</td>
+          <td class="highlight"><span class="tick">✓</span> Finance, Sales, HR, Ops</td>
+        </tr>
+        <tr>
+          <td>End-to-end Support</td>
+          <td><span class="cross">✗</span> Extra cost</td>
+          <td><span class="cross">✗</span> Ad hoc</td>
+          <td class="highlight"><span class="tick">✓</span> Built-in</td>
+        </tr>
+        <tr>
+          <td>Transparent Pricing</td>
+          <td><span class="cross">✗</span> Enterprise billing</td>
+          <td><span class="maybe">~ </span>Unpredictable</td>
+          <td class="highlight"><span class="tick">✓</span> Fixed scope, flat retainer</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>Ready to stop doing<br>things manually?</h2>
+  <p>Book a free 30-minute discovery call. We'll map your biggest automation opportunity — no commitment needed.</p>
+  <div class="cta-actions">
+    <a href="mailto:hello@autonova.ai" class="btn-primary" style="font-size:1rem;padding:1rem 2.5rem;">
+      Book Free Discovery Call →
+    </a>
+    <a href="#use-cases" class="btn-ghost">See All Use Cases</a>
+  </div>
+
+  <div style="margin-top:3rem;display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;">
+    <div style="text-align:center;">
+      <div style="font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:700;color:var(--cyan);">Free</div>
+      <div style="font-size:0.8rem;color:var(--muted);">Discovery call</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:700;color:var(--cyan);">2–4 wks</div>
+      <div style="font-size:0.8rem;color:var(--muted);">To first live automation</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:700;color:var(--cyan);">100%</div>
+      <div style="font-size:0.8rem;color:var(--muted);">Yours to keep</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">Auto<span>nova</span></a>
+  <div>Automate the work. Amplify the people.</div>
+  <div>© 2025 Autonova. All rights reserved.</div>
+</footer>
+
+<script>
+  function showTab(index) {
+    const tabs = document.querySelectorAll('.uc-tab');
+    const panels = document.querySelectorAll('.uc-panel');
+    tabs.forEach((t, i) => t.classList.toggle('active', i === index));
+    panels.forEach((p, i) => p.classList.toggle('active', i === index));
+  }
+
+  // Subtle scroll-based nav shadow
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 20
+      ? '0 4px 24px rgba(0,0,0,0.4)'
+      : 'none';
+  });
+</script>
+</body>
+</html>
